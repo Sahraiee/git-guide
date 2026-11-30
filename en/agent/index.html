@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKILL.md for AI Agents | Learn Git | آموزش Git</title>
+<meta name="description" content="Conventions for AI agents — AI agents such as Claude Code need a structured instruction file to follow your team's conventions. This page packages the commit ">
+<link rel="canonical" href="https://Sahraiee.github.io/git-guide/en/agent/">
+<link rel="alternate" hreflang="fa" href="https://Sahraiee.github.io/git-guide/fa/agent/">
+<link rel="alternate" hreflang="en" href="https://Sahraiee.github.io/git-guide/en/agent/">
+<link rel="alternate" hreflang="x-default" href="https://Sahraiee.github.io/git-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SKILL.md for AI Agents | Learn Git | آموزش Git">
+<meta property="og:description" content="Conventions for AI agents — AI agents such as Claude Code need a structured instruction file to follow your team's conventions. This page packages the commit ">
+<meta property="og:url" content="https://Sahraiee.github.io/git-guide/en/agent/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta property="og:image" content="https://Sahraiee.github.io/git-guide/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07101f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"SKILL.md for AI Agents","name":"Learn Git","inLanguage":"en","description":"Conventions for AI agents — AI agents such as Claude Code need a structured instruction file to follow your team's conventions. This page packages the commit ","url":"https://Sahraiee.github.io/git-guide/en/agent/","educationalLevel":"Intermediate","isPartOf":{"@type":"WebSite","name":"Learn Git","url":"https://Sahraiee.github.io/git-guide/en/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://Sahraiee.github.io/git-guide/en/"},{"@type":"ListItem","position":2,"name":"SKILL.md for AI Agents","item":"https://Sahraiee.github.io/git-guide/en/agent/"}]}]}</script>
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="preload" href="../../fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="en" data-l="1" data-root="../../">
+<header><button id="mb" aria-label="Menu">☰</button><a id="logo" href="../../en/">git --guide</a><a class="btn" id="lb" hreflang="fa" href="../../fa/agent/">فارسی</a></header>
+<div class="wrap"><aside aria-label="Menu"><input id="sq" type="search" autocomplete="off" placeholder="Search commands, options, topics…" aria-label="search"><div id="tree"><details open><summary>Start</summary><a href="../../en/intro/">What is Git? History</a><a href="../../en/setup/">Setup</a><a href="../../en/install/">Installing Git</a><a href="../../en/ssh/">Secure Access: SSH and Tokens</a></details><details open><summary>Basics</summary><a href="../../en/basics/">Status & Commit</a><a href="../../en/branch/">Branch & Merge</a><a href="../../en/remote/">Remote & GitHub</a><a href="../../en/ignore/">Ignore & Tags</a><a href="../../en/gitignore/">The Complete .gitignore Guide</a></details><details open><summary>Conventions</summary><a href="../../en/cc/">Commit Message Convention</a><a href="../../en/bn/">Branch Naming</a><a href="../../en/github/">Fork and Pull Request</a><a href="../../en/strategies/">Branching Strategies</a></details><details open><summary>Undo & Fix</summary><a href="../../en/restore/">Restore & Forgotten File</a><a href="../../en/reset/">Reset</a><a href="../../en/revert/">Revert & Reflog</a></details><details open><summary>Scenarios</summary><a href="../../en/wrongbr/">Wrong Branch</a><a href="../../en/conflict/">Merge Conflict</a><a href="../../en/secret/">Leaked Secret</a><a href="../../en/stash/">Stash</a><a href="../../en/rejected/">Push Rejected</a><a href="../../en/onmain/">Work Landed on main</a><a href="../../en/detached/">Detached HEAD</a><a href="../../en/lostbranch/">Deleted a Branch by Mistake</a><a href="../../en/pushedundo/">A Pushed Commit Broke Things</a><a href="../../en/dirtypull/">Pull Blocked by Local Changes</a><a href="../../en/ignorefail/">gitignore Not Working</a></details><details open><summary>Advanced</summary><a href="../../en/pro/">Pro Tools</a><a href="../../en/hooks/">Hooks: Automation</a><a href="../../en/extras/">LFS, submodule, sparse-checkout</a><a href="../../en/internals/">Git Internals</a></details><details open><summary>Reference</summary><a href="../../en/glossary/">Glossary</a><a href="../../en/errors/">Common Errors</a><a href="../../en/cheat/">Cheat Sheet</a></details><details open><summary>For AI Agents</summary><a href="../../en/agent/" class="on">SKILL.md for AI Agents</a></details></div></aside><main id="mn"><nav class="bc"><a href="../../en/">Home</a> / For AI Agents <i class="lv l1">Intermediate</i></nav><h1>SKILL.md for AI Agents</h1><p class="lead">AI agents such as Claude Code need a structured instruction file to follow your team's conventions. This page packages the commit convention, branch naming and safe-undo rules as a ready-to-use skill. The skill text is in English because agents follow it most reliably that way.</p><nav class="toc" aria-label="On this page"><a href="#s0">The SKILL.md file</a><a href="#cmds">Commands (click to send to console)</a></nav><h2 id="s0">The SKILL.md file</h2><p class="pt">Copy or download the file and place it in your agent's skills folder (e.g. .claude/skills/git-conventions/SKILL.md), or paste its content into your project's AGENTS.md or CLAUDE.md.</p><div class="skb"><button data-act="cp">Copy</button><button data-act="dl">Download SKILL.md</button></div><pre class="sk" id="sk">---
+name: git-conventions
+description: Use whenever you create commits, name branches, push, undo changes or resolve merge conflicts in a Git repository. Enforces Conventional Commits, branch naming and safe-undo rules.
+---
+
+# Git conventions
+
+## Before you act
+1. Run "git status --short" and "git branch --show-current".
+2. Never commit directly to main or master; create a branch first.
+3. Stage only files related to the task (git add -p or explicit paths). Never run "git add ." blindly.
+4. Run "git diff --staged" and read it before committing.
+
+## Commit message
+Format: type(scope): summary
+- Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert.
+- Summary: imperative mood, lowercase, no trailing period, max 72 characters.
+- Optional body after a blank line explains WHY (wrap at 72).
+- Footer: "Closes #123". Breaking change: "!" after the type or a "BREAKING CHANGE:" footer.
+- One logical change per commit. Never use messages like "fix", "update" or "wip".
+
+## Branch names
+type/short-description, lowercase with hyphens. Prefixes: feature/, bugfix/, hotfix/, release/, docs/, refactor/, chore/. Include the ticket id when one exists (feature/PROJ-123-login).
+
+## Undo: pick the safest tool
+- Discard an unstaged edit: git restore FILE (irreversible, confirm first)
+- Unstage: git restore --staged FILE
+- Fix the last commit, not pushed: git commit --amend
+- Remove unpushed commits, keep changes: git reset --soft HEAD~N
+- Undo a pushed commit: git revert HASH (for a merge commit add -m 1)
+- Lost commits: git reflog, then git reset --hard HASH
+
+## Safety rules
+- Never force-push shared branches. If unavoidable use --force-with-lease and tell the user.
+- Never run git reset --hard, git clean -fd or git branch -D without explicit user approval.
+- Never rewrite (rebase, amend, reset) commits that are already pushed.
+- Never commit secrets (.env, keys). If one leaks: rotate it first, then purge history.
+- Merge conflicts: read both sides, preserve the intent of both, remove ALL markers, run tests, then commit. Never resolve by blindly taking one side.
+- Sync with git pull --rebase or --ff-only to avoid accidental merge commits.
+
+## Pull request checklist
+Tests pass, commits follow the convention, branch is up to date with main, description explains what and why.
+</pre><h2 id="cmds">Commands (click to send to console)</h2><div class="cmds"><div class="row"><code>git status --short</code><button class="cp" data-cp aria-label="copy">⧉</button><span>The agent runs this before any work</span></div><div class="row"><code>git diff --staged</code><button class="cp" data-cp aria-label="copy">⧉</button><span>Must be read before committing</span></div><div class="row"><code>git branch --show-current</code><button class="cp" data-cp aria-label="copy">⧉</button><span>Make sure it is not on main</span></div></div><div class="pn"><a href="../../en/cheat/">Previous: Cheat Sheet</a></div></main></div>
+<footer id="con"><div id="rz" role="separator" aria-orientation="horizontal" tabindex="0" title="Drag to resize"></div><div class="bar" id="hint">Practice console: a simulated Git repo saved in your browser cookies — type help or task, drag the top edge</div><div id="out"></div><div class="in"><span>$</span><input id="inp" autocomplete="off" spellcheck="false" aria-label="console"></div></footer>
+<script src="../../js/bundle.js" defer></script>
+</body>
+</html>
