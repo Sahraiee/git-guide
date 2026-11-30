@@ -2,7 +2,7 @@
 
 A bilingual (Persian / English) Git learning site and reference for beginners and professionals: commands with every option explained, schematic diagrams, real-world scenarios, a built-in practice console that simulates a Git repository, and a ready-to-use `SKILL.md` for AI agents.
 
-**Live site:** https://USERNAME.github.io/REPO/
+**Live site:** https://sahraiee.github.io/git-guide/
 
 ## Features
 
@@ -51,7 +51,7 @@ Third-party: [Vazirmatn](https://github.com/rastikerdar/vazirmatn) font, SIL Ope
 
 سایت آموزشی و مرجع دو زبانهٔ Git برای مبتدی‌ها و حرفه‌ای‌ها: دستورها با توضیح کامل همهٔ گزینه‌ها، شکل‌های شماتیک، سناریوهای واقعی، کنسول تمرینی که یک مخزن گیت را شبیه‌سازی می‌کند و یک `SKILL.md` آمادهٔ استفاده برای ایجنت‌های هوش مصنوعی.
 
-**آدرس سایت:** https://USERNAME.github.io/REPO/
+**آدرس سایت:** https://sahraiee.github.io/git-guide/
 
 ### ساخت و انتشار
 
