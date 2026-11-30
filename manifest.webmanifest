@@ -1,0 +1,17 @@
+{
+  "name": "آموزش Git | Learn Git",
+  "short_name": "Git Guide",
+  "description": "آموزش کامل Git برای مبتدی تا حرفه‌ای، دو زبانه و با کنسول تمرین | A complete bilingual Git guide with a practice console",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07101f",
+  "theme_color": "#07101f",
+  "lang": "fa",
+  "dir": "auto",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
